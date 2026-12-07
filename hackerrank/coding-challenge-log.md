@@ -1,0 +1,26 @@
+# Coding Challenge Log
+
+Individual log of coding challenges I have **successfully completed** (all platform test cases passing).
+Only completed challenges are recorded — no partial or attempted problems.
+
+**Target:** 5 challenges per week (one per working day). Progress Easy → Medium → Hard.
+**Trainer review:** every Friday.
+
+## How to add an entry
+
+1. Add a new row at the bottom of the log table with the next number.
+2. Use `YYYY-MM-DD` for the date.
+3. Difficulty is as labeled by the platform (Easy / Medium / Hard).
+4. Commit and push to my branch right after finishing the challenge.
+
+## Log
+
+| No. | Challenge Name | Difficulty | Date Completed | Language | Platform   |
+|-----|----------------|------------|----------------|----------|------------|
+| 1   | Java Factory Pattern | Easy | 12/7/2026 | Java | Hackerrank  |
+
+## Weekly Summary
+
+| Week | Dates (Mon–Fri)     | Completed | Easy | Medium | Hard | Notes |
+|------|---------------------|-----------|------|--------|------|-------|
+| 1    | 2026-12-07 – 12-11  | 1 / 5     | 1    | 0      | 0    |       |
