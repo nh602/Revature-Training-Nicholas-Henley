@@ -18,9 +18,10 @@ Only completed challenges are recorded — no partial or attempted problems.
 | No. | Challenge Name | Difficulty | Date Completed | Language | Platform   |
 |-----|----------------|------------|----------------|----------|------------|
 | 1   | Java Factory Pattern | Easy | 12/7/2026 | Java | Hackerrank  |
+| 2   | Java Loops I | Easy | 12/8/2026 | Java | Hackerrank |
 
 ## Weekly Summary
 
 | Week | Dates (Mon–Fri)     | Completed | Easy | Medium | Hard | Notes |
 |------|---------------------|-----------|------|--------|------|-------|
-| 1    | 2026-12-07 – 12-11  | 1 / 5     | 1    | 0      | 0    |       |
+| 1    | 2026-12-07 – 12-11  | 2 / 5     | 2    | 0      | 0    |       |
