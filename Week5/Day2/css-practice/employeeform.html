@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Registration</title>
+</head>
+<body style="margin: 0; padding: 2rem; background: #111827; color: #e5e7eb; font-family: Arial, sans-serif;">
+  <h1 style="color: #f9fafb;">Employee Registration</h1>
+  <p style="color: #cbd5e1;">Please complete the form to register a new employee. Fields marked * are required.</p>
+
+  <form action="/register" method="post" name="employeeRegistration" style="color-scheme: dark;">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;">
+
+    <fieldset style="min-width: 0; padding: 1rem; border: 1px solid #475569; border-radius: 8px; background: #1f2937;">
+      <legend>Personal Information</legend>
+
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="firstName" style="min-width: 9rem;">First Name *</label>
+        <input type="text" id="firstName" name="firstName" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="lastName" style="min-width: 9rem;">Last Name *</label>
+        <input type="text" id="lastName" name="lastName" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="dob" style="min-width: 9rem;">Date of Birth *</label>
+        <input type="date" id="dob" name="dob" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <span style="min-width: 9rem;">Gender *</span>
+        <input type="radio" id="male" name="gender" value="male" required>
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label>
+        <input type="radio" id="other" name="gender" value="other">
+        <label for="other">Other</label>
+      </p>
+    </fieldset>
+
+    <fieldset style="min-width: 0; padding: 1rem; border: 1px solid #475569; border-radius: 8px; background: #1f2937;">
+      <legend>Contact Information</legend>
+
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="email" style="min-width: 9rem;">Email Address *</label>
+        <input type="email" id="email" name="email" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="mobile" style="min-width: 9rem;">Mobile Number *</label>
+        <input type="text" id="mobile" name="mobile" placeholder="10-digit number"
+               pattern="[0-9]{10}" title="10-digit mobile number" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="address" style="min-width: 9rem;">Address</label>
+        <textarea id="address" name="address"></textarea>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="city" style="min-width: 9rem;">City</label>
+        <input type="text" id="city" name="city">
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="postalCode" style="min-width: 9rem;">Postal Code</label>
+        <input type="text" id="postalCode" name="postalCode" placeholder="6-digit PIN"
+               pattern="[0-9]{6}" title="6-digit PIN">
+      </p>
+    </fieldset>
+
+    <fieldset style="min-width: 0; padding: 1rem; border: 1px solid #475569; border-radius: 8px; background: #1f2937;">
+      <legend>Employment Information</legend>
+
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="empId" style="min-width: 9rem;">Employee ID *</label>
+        <input type="text" id="empId" name="empId" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="department" style="min-width: 9rem;">Department *</label>
+        <select id="department" name="department" required>
+          <option value="">-- Select Department --</option>
+          <option value="engineering">Engineering</option>
+          <option value="hr">Human Resources</option>
+          <option value="finance">Finance</option>
+          <option value="marketing">Marketing</option>
+          <option value="sales">Sales</option>
+        </select>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="designation" style="min-width: 9rem;">Designation *</label>
+        <input type="text" id="designation" name="designation" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="doj" style="min-width: 9rem;">Date of Joining *</label>
+        <input type="date" id="doj" name="doj" required>
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="salary" style="min-width: 9rem;">Annual Salary</label>
+        <input type="number" id="salary" name="salary" min="0">
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="empType" style="min-width: 9rem;">Employment Type *</label>
+        <select id="empType" name="empType" required>
+          <option value="">-- Select Type --</option>
+          <option value="full-time">Full-time</option>
+          <option value="part-time">Part-time</option>
+          <option value="contract">Contract</option>
+          <option value="intern">Intern</option>
+        </select>
+      </p>
+    </fieldset>
+    <fieldset style="min-width: 0; padding: 1rem; border: 1px solid #475569; border-radius: 8px; background: #1f2937;">
+      <legend>Additional Details</legend>
+
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="photo" style="min-width: 9rem;">Upload Employee Photo</label>
+        <input type="file" id="photo" name="photo">
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="idColour" style="min-width: 9rem;">Preferred ID Card Colour</label>
+        <input type="color" id="idColour" name="idColour" value="#0000ff">
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <label for="experience" style="min-width: 9rem;">Years of Experience (0 to 40)</label>
+        <input type="range" id="experience" name="experience" min="0" max="40" value="2">
+      </p>
+      <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0;">
+        <span style="min-width: 9rem;">Skills</span>
+        <input type="checkbox" id="java" name="skills" value="java">
+        <label for="java">Java</label>
+        <input type="checkbox" id="python" name="skills" value="python">
+        <label for="python">Python</label>
+        <input type="checkbox" id="react" name="skills" value="react">
+        <label for="react">React</label>
+        <input type="checkbox" id="sql" name="skills" value="sql">
+        <label for="sql">SQL</label>
+        <input type="checkbox" id="cloud" name="skills" value="cloud">
+        <label for="cloud">Cloud</label>
+      </p>
+    </fieldset>
+    </div>
+
+    <p style="margin: 1.25rem 0; color: #e5e7eb;">
+      <input type="checkbox" id="confirm" name="confirm" required>
+      <label for="confirm">I confirm that the information provided is correct. *</label>
+    </p>
+
+    <button type="submit" style="padding: 0.75rem 1.25rem; border: 0; border-radius: 6px; background: #2563eb; color: #ffffff; font-weight: bold; cursor: pointer;">Register Employee</button>
+  </form>
+</body>
+</html>
