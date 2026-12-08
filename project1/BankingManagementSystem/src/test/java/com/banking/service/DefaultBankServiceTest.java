@@ -1,4 +1,4 @@
-package com.banking.operations;
+package com.banking.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -8,12 +8,12 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,8 +25,14 @@ import com.banking.dto.AccountDTO;
 import com.banking.dto.CreateAccountRequest;
 import com.banking.dto.CreateCustomerRequest;
 import com.banking.dto.CustomerDTO;
+import com.banking.dto.DepositRequest;
+import com.banking.dto.WithdrawRequest;
+import com.banking.dto.TransferRequest;
+import com.banking.dto.UpdateAccountBalanceRequest;
 import com.banking.dto.UpdateCustomerRequest;
+import com.banking.exception.AccountNotEmptyException;
 import com.banking.exception.DuplicateCustomerException;
+import com.banking.exception.InvalidCustomerException;
 import com.banking.exception.InsufficientBalanceException;
 import com.banking.exception.InvalidAccountException;
 import com.banking.model.Account.AccountType;
@@ -37,9 +43,9 @@ import com.banking.repository.AccountRepository;
 import com.banking.repository.CustomerRepository;
 import com.banking.repository.TransactionRepository;
 
-/** Tests BankingOperations' DTO handling against mocked repositories. */
+/** Tests DefaultBankService' DTO handling against mocked repositories. */
 @ExtendWith(MockitoExtension.class)
-class BankingOperationsTest {
+class DefaultBankServiceTest {
 
     private static final Instant CREATED = Instant.parse("2026-01-01T00:00:00Z");
 
@@ -47,11 +53,11 @@ class BankingOperationsTest {
     @Mock AccountRepository accounts;
     @Mock TransactionRepository transactions;
 
-    BankingOperations ops;
+    DefaultBankService ops;
 
     @BeforeEach
     void setUp() {
-        ops = new BankingOperations(customers, accounts, transactions);
+        ops = new DefaultBankService(customers, accounts, transactions);
     }
 
     private static SavingsAccount savings() {
@@ -96,10 +102,12 @@ class BankingOperationsTest {
     }
 
     @Test
-    void getCustomerDetails_unknownCustomer_returnsNull() {
-        when(customers.findById(5L)).thenReturn(null);
+    void getCustomerDetails_unknownCustomer_propagatesInvalidCustomer() {
+        InvalidCustomerException failure = InvalidCustomerException.noSuchCustomer(5L);
+        when(customers.findById(5L)).thenThrow(failure);
 
-        assertNull(ops.getCustomerDetails(5L));
+        assertSame(failure, assertThrows(InvalidCustomerException.class,
+            () -> ops.getCustomerDetails(5L)));
     }
 
     @Test
@@ -111,10 +119,51 @@ class BankingOperationsTest {
     }
 
     @Test
-    void updateCustomer_repositoryReturnsNull_resultIsNull() {
-        when(customers.update(5L, "Ada", null, null)).thenReturn(null);
+    void updateCustomer_unknownCustomer_propagatesInvalidCustomer() {
+        InvalidCustomerException failure = InvalidCustomerException.noSuchCustomer(5L);
+        when(customers.update(5L, "Ada", null, null)).thenThrow(failure);
 
-        assertNull(ops.updateCustomer(new UpdateCustomerRequest(5L, "Ada", null, null)));
+        assertSame(failure, assertThrows(InvalidCustomerException.class,
+            () -> ops.updateCustomer(new UpdateCustomerRequest(5L, "Ada", null, null))));
+    }
+
+    @Test
+    void updateCustomer_duplicateEmail_propagates() {
+        DuplicateCustomerException failure = new DuplicateCustomerException("dup", null);
+        when(customers.update(5L, "Ada", "ada@x.com", null)).thenThrow(failure);
+
+        assertSame(failure, assertThrows(DuplicateCustomerException.class,
+            () -> ops.updateCustomer(new UpdateCustomerRequest(5L, "Ada", "ada@x.com", null))));
+    }
+
+    @Test
+    void deleteCustomer_withAccounts_propagatesInvalidCustomer() {
+        InvalidCustomerException failure = new InvalidCustomerException(
+            "Customer 5 still has accounts; delete them first.");
+        doThrow(failure).when(customers).delete(5L);
+
+        assertSame(failure, assertThrows(InvalidCustomerException.class,
+            () -> ops.deleteCustomer(5L)));
+    }
+
+    @Test
+    void listCustomers_mapsEveryCustomerToDto() {
+        when(customers.findAll()).thenReturn(List.of(
+            new Customer(5L, "Ada", "ada@x.com", "555"),
+            new Customer(6L, "Grace", null, "556")));
+
+        assertEquals(List.of(
+            new CustomerDTO(5L, "Ada", "ada@x.com", "555"),
+            new CustomerDTO(6L, "Grace", null, "556")), ops.listCustomers());
+        verify(customers).findAll();
+    }
+
+    @Test
+    void listCustomers_noCustomers_returnsEmptyList() {
+        when(customers.findAll()).thenReturn(List.of());
+
+        assertEquals(List.of(), ops.listCustomers());
+        verify(customers).findAll();
     }
 
     // Accounts
@@ -136,10 +185,11 @@ class BankingOperationsTest {
     }
 
     @Test
-    void updateAccount_returnsDto() throws InvalidAccountException {
+    void updateAccount_delegatesToUpdateBalanceAndMapsDto() throws InvalidAccountException {
         when(accounts.updateBalance(1234567890L, new BigDecimal("150.00"))).thenReturn(savings());
 
-        assertEquals(savingsDto(), ops.updateAccount(1234567890L, new BigDecimal("150.00")));
+        assertEquals(savingsDto(), ops.updateAccount(new UpdateAccountBalanceRequest(1234567890L, new BigDecimal("150.00"))));
+        verify(accounts).updateBalance(1234567890L, new BigDecimal("150.00"));
     }
 
     @Test
@@ -178,16 +228,19 @@ class BankingOperationsTest {
     }
 
     @Test
-    void getAccountDetails_nullFromRepository_isNotMaskedAsDto() throws InvalidAccountException {
-        when(accounts.findByNumber(1L)).thenReturn(null);
+    void deleteAccount_notEmpty_propagatesAccountNotEmpty() throws InvalidAccountException {
+        AccountNotEmptyException failure = new AccountNotEmptyException(
+            "Account 1 has transaction history and cannot be deleted.");
+        doThrow(failure).when(accounts).delete(1L);
 
-        assertNull(ops.getAccountDetails(1L));
+        assertSame(failure, assertThrows(AccountNotEmptyException.class,
+            () -> ops.deleteAccount(1L)));
     }
 
     // Money movement
     @Test
     void deposit_delegatesToTransactionRepository() throws InvalidAccountException {
-        ops.deposit(1234567890L, new BigDecimal("25.00"));
+        ops.deposit(new DepositRequest(1234567890L, new BigDecimal("25.00")));
 
         verify(transactions).deposit(1234567890L, new BigDecimal("25.00"));
         verifyNoInteractions(accounts, customers);
@@ -197,12 +250,12 @@ class BankingOperationsTest {
     void deposit_unknownAccount_propagatesInvalidAccount() throws InvalidAccountException {
         doThrow(new InvalidAccountException("nope")).when(transactions).deposit(eq(99L), any());
 
-        assertThrows(InvalidAccountException.class, () -> ops.deposit(99L, BigDecimal.TEN));
+        assertThrows(InvalidAccountException.class, () -> ops.deposit(new DepositRequest(99L, BigDecimal.TEN)));
     }
 
     @Test
     void withdraw_delegatesToTransactionRepository() throws Exception {
-        ops.withdraw(1234567890L, new BigDecimal("25.00"));
+        ops.withdraw(new WithdrawRequest(1234567890L, new BigDecimal("25.00")));
 
         verify(transactions).withdraw(1234567890L, new BigDecimal("25.00"));
     }
@@ -213,12 +266,30 @@ class BankingOperationsTest {
         doThrow(failure).when(transactions).withdraw(eq(1L), any());
 
         assertSame(failure, assertThrows(InsufficientBalanceException.class,
-            () -> ops.withdraw(1L, BigDecimal.TEN)));
+            () -> ops.withdraw(new WithdrawRequest(1L, BigDecimal.TEN))));
     }
 
     @Test
-    void transfer_delegatesWithAccountsInOrder() throws Exception {
-        ops.transfer(111L, 222L, new BigDecimal("5.00"));
+    void withdraw_unknownAccount_propagatesInvalidAccount() throws Exception {
+        InvalidAccountException failure = new InvalidAccountException("nope");
+        doThrow(failure).when(transactions).withdraw(eq(99L), any());
+
+        assertSame(failure, assertThrows(InvalidAccountException.class,
+            () -> ops.withdraw(new WithdrawRequest(99L, BigDecimal.TEN))));
+    }
+
+    @Test
+    void updateAccount_unknownAccount_propagatesInvalidAccount() throws InvalidAccountException {
+        InvalidAccountException failure = new InvalidAccountException("nope");
+        when(accounts.updateBalance(99L, BigDecimal.TEN)).thenThrow(failure);
+
+        assertSame(failure, assertThrows(InvalidAccountException.class,
+            () -> ops.updateAccount(new UpdateAccountBalanceRequest(99L, BigDecimal.TEN))));
+    }
+
+    @Test
+    void transfer_delegatesBothAccountsAndAmount() throws Exception {
+        ops.transfer(new TransferRequest(111L, 222L, new BigDecimal("5.00")));
 
         verify(transactions).transfer(111L, 222L, new BigDecimal("5.00"));
     }
@@ -227,14 +298,14 @@ class BankingOperationsTest {
     void transfer_insufficientFunds_propagates() throws Exception {
         doThrow(new InsufficientBalanceException("no")).when(transactions).transfer(eq(1L), eq(2L), any());
 
-        assertThrows(InsufficientBalanceException.class, () -> ops.transfer(1L, 2L, BigDecimal.TEN));
+        assertThrows(InsufficientBalanceException.class, () -> ops.transfer(new TransferRequest(1L, 2L, BigDecimal.TEN)));
     }
 
     @Test
     void transfer_unknownAccount_propagatesInvalidAccount() throws Exception {
         doThrow(new InvalidAccountException("no")).when(transactions).transfer(eq(1L), eq(2L), any());
 
-        assertThrows(InvalidAccountException.class, () -> ops.transfer(1L, 2L, BigDecimal.TEN));
+        assertThrows(InvalidAccountException.class, () -> ops.transfer(new TransferRequest(1L, 2L, BigDecimal.TEN)));
     }
 
     @Test
@@ -242,16 +313,21 @@ class BankingOperationsTest {
         doThrow(new IllegalStateException("db down")).when(transactions).deposit(eq(1L), any());
 
         assertEquals("db down", assertThrows(IllegalStateException.class,
-            () -> ops.deposit(1L, BigDecimal.TEN)).getMessage());
+            () -> ops.deposit(new DepositRequest(1L, BigDecimal.TEN))).getMessage());
     }
 
     @Test
     void failedMoneyMovement_neverTouchesOtherRepositories() throws Exception {
         doThrow(new IllegalStateException("db down")).when(transactions).deposit(eq(1L), any());
 
-        assertThrows(IllegalStateException.class, () -> ops.deposit(1L, BigDecimal.TEN));
+        assertThrows(IllegalStateException.class, () -> ops.deposit(new DepositRequest(1L, BigDecimal.TEN)));
 
         verify(accounts, never()).updateBalance(org.mockito.ArgumentMatchers.anyLong(), any());
+    }
+
+    @Test
+    void constructor_withoutDependencies_isUnavailable() {
+        assertThrows(NoSuchMethodException.class, () -> DefaultBankService.class.getConstructor());
     }
 
     @Test
@@ -259,6 +335,6 @@ class BankingOperationsTest {
         ConnectionProvider provider = () -> { throw new java.sql.SQLException("unused"); };
 
         // Construction must not open a connection.
-        new BankingOperations(provider);
+        new DefaultBankService(provider);
     }
 }

@@ -7,7 +7,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 import java.util.List;
-import java.util.ArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +15,8 @@ import com.banking.database.ConnectionProvider;
 import com.banking.database.Jdbc;
 import com.banking.database.RowMappers;
 import com.banking.exception.DuplicateCustomerException;
+import com.banking.exception.DataAccessException;
+import com.banking.exception.InvalidCustomerException;
 import com.banking.model.Customer;
 
 /** JDBC access to the customer table. */
@@ -38,7 +39,7 @@ public class CustomerRepository {
             ps.setString(3, phone);
 
             if (ps.executeUpdate() < 1) {
-                return null;
+                throw new DataAccessException("Create customer failed: no row was inserted");
             }
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
@@ -47,24 +48,58 @@ public class CustomerRepository {
                     log.info("Created customer {}", id);
                     return findById(id);
                 }
+                throw new DataAccessException("Create customer failed: no generated key returned");
             }
         } catch (SQLException e) {
             if (Jdbc.isDuplicateKey(e)) {
                 log.warn("Create customer rejected: duplicate email");
-                throw new DuplicateCustomerException(
-                    "A customer with email '%s' already exists.".formatted(email), e);
+                throw duplicateEmail(email, e);
             }
             throw Jdbc.translate(e, "Create customer failed");
         }
-
-        return null;
     }
 
     public void delete(long customerId) {
+        final String sql = "DELETE FROM customer WHERE customer_id = ?";
+
+        try {
+            if (Jdbc.executeUpdate(connections, sql, ps -> ps.setLong(1, customerId)) == 0) {
+                throw InvalidCustomerException.noSuchCustomer(customerId);
+            }
+        } catch (SQLException e) {
+            if (Jdbc.isReferencedRowViolation(e)) {
+                throw new InvalidCustomerException(
+                    "Customer %d still has accounts; delete them first.".formatted(customerId), e);
+            }
+            throw Jdbc.translate(e, "Delete customer failed");
+        }
     }
 
     public Customer update(long customerId, String name, String email, String phone) {
-        return null;
+        final String sql = "UPDATE customer SET name = ?, email = ?, phone = ? WHERE customer_id = ?";
+
+        try {
+            int updated = Jdbc.executeUpdate(connections, sql, ps -> {
+                ps.setString(1, name);
+                ps.setString(2, email);
+                ps.setString(3, phone);
+                ps.setLong(4, customerId);
+            });
+            if (updated == 0) {
+                throw InvalidCustomerException.noSuchCustomer(customerId);
+            }
+        } catch (SQLException e) {
+            if (Jdbc.isDuplicateKey(e)) {
+                throw duplicateEmail(email, e);
+            }
+            throw Jdbc.translate(e, "Update customer failed");
+        }
+        return findById(customerId);
+    }
+
+    private static DuplicateCustomerException duplicateEmail(String email, SQLException cause) {
+        return new DuplicateCustomerException(
+            "A customer with email '%s' already exists.".formatted(email), cause);
     }
 
     public List<Customer> findAll() {
@@ -76,7 +111,11 @@ public class CustomerRepository {
     public Customer findById(long customerId) {
         final String sql = "SELECT * FROM customer WHERE customer_id = ?";
 
-        return Jdbc.queryOne(connections, sql, ps -> ps.setLong(1, customerId), RowMappers.CUSTOMER,
+        Customer customer = Jdbc.queryOne(connections, sql, ps -> ps.setLong(1, customerId), RowMappers.CUSTOMER,
             "Customer lookup failed");
+        if (customer == null) {
+            throw InvalidCustomerException.noSuchCustomer(customerId);
+        }
+        return customer;
     }
 }

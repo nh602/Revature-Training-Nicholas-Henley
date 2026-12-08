@@ -1,17 +1,20 @@
-package com.banking.operations;
+package com.banking.service;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.banking.BankOperations;
 import com.banking.database.ConnectionProvider;
-import com.banking.database.DBConnection;
 import com.banking.dto.AccountDTO;
 import com.banking.dto.CreateAccountRequest;
 import com.banking.dto.CreateCustomerRequest;
 import com.banking.dto.CustomerDTO;
+import com.banking.dto.DepositRequest;
+import com.banking.dto.WithdrawRequest;
+import com.banking.dto.TransferRequest;
+import com.banking.dto.UpdateAccountBalanceRequest;
 import com.banking.dto.DtoMapper;
 import com.banking.dto.UpdateCustomerRequest;
 import com.banking.exception.InsufficientBalanceException;
@@ -20,24 +23,20 @@ import com.banking.repository.AccountRepository;
 import com.banking.repository.CustomerRepository;
 import com.banking.repository.TransactionRepository;
 
-/** {@link BankOperations} facade that delegates to the JDBC repositories. */
-public class BankingOperations implements BankOperations {
-    private static final Logger log = LoggerFactory.getLogger(BankingOperations.class);
+/** {@link BankService} facade that delegates to the JDBC repositories. */
+public class DefaultBankService implements BankService {
+    private static final Logger log = LoggerFactory.getLogger(DefaultBankService.class);
 
     private final CustomerRepository customers;
     private final AccountRepository accounts;
     private final TransactionRepository transactions;
 
-    public BankingOperations() {
-        this(DBConnection::getConnection);
-    }
-
-    public BankingOperations(ConnectionProvider connections) {
+    public DefaultBankService(ConnectionProvider connections) {
         this(new CustomerRepository(connections), new AccountRepository(connections),
             new TransactionRepository(connections));
     }
 
-    public BankingOperations(CustomerRepository customers, AccountRepository accounts,
+    public DefaultBankService(CustomerRepository customers, AccountRepository accounts,
             TransactionRepository transactions) {
         this.customers = customers;
         this.accounts = accounts;
@@ -57,9 +56,9 @@ public class BankingOperations implements BankOperations {
     }
 
     @Override
-    public AccountDTO updateAccount(long accountNumber, BigDecimal newBalance) throws InvalidAccountException {
-        log.info("Setting balance of account {} to {}", accountNumber, newBalance);
-        return DtoMapper.toDTO(accounts.updateBalance(accountNumber, newBalance));
+    public AccountDTO updateAccount(UpdateAccountBalanceRequest request) throws InvalidAccountException {
+        log.info("Setting balance of account {} to {}", request.accountNumber(), request.newBalance());
+        return DtoMapper.toDTO(accounts.updateBalance(request.accountNumber(), request.newBalance()));
     }
 
     @Override
@@ -68,23 +67,23 @@ public class BankingOperations implements BankOperations {
     }
 
     @Override
-    public void deposit(long accountNumber, BigDecimal amount) throws InvalidAccountException {
-        log.debug("Deposit requested: {} into account {}", amount, accountNumber);
-        transactions.deposit(accountNumber, amount);
+    public void deposit(DepositRequest request) throws InvalidAccountException {
+        log.debug("Deposit requested: {} into account {}", request.amount(), request.accountNumber());
+        transactions.deposit(request.accountNumber(), request.amount());
     }
 
     @Override
-    public void withdraw(long accountNumber, BigDecimal amount)
+    public void withdraw(WithdrawRequest request)
             throws InsufficientBalanceException, InvalidAccountException {
-        log.debug("Withdrawal requested: {} from account {}", amount, accountNumber);
-        transactions.withdraw(accountNumber, amount);
+        log.debug("Withdrawal requested: {} from account {}", request.amount(), request.accountNumber());
+        transactions.withdraw(request.accountNumber(), request.amount());
     }
 
     @Override
-    public void transfer(long fromAccountNumber, long toAccountNumber, BigDecimal amount)
+    public void transfer(TransferRequest request)
             throws InsufficientBalanceException, InvalidAccountException {
-        log.debug("Transfer requested: {} from account {} to account {}", amount, fromAccountNumber, toAccountNumber);
-        transactions.transfer(fromAccountNumber, toAccountNumber, amount);
+        log.debug("Transfer requested: {} from account {} to account {}", request.amount(), request.fromAccountNumber(), request.toAccountNumber());
+        transactions.transfer(request.fromAccountNumber(), request.toAccountNumber(), request.amount());
     }
 
     @Override
@@ -111,5 +110,10 @@ public class BankingOperations implements BankOperations {
     @Override
     public CustomerDTO getCustomerDetails(long customerId) {
         return DtoMapper.toDTO(customers.findById(customerId));
+    }
+
+    @Override
+    public List<CustomerDTO> listCustomers() {
+        return customers.findAll().stream().map(DtoMapper::toDTO).toList();
     }
 }
