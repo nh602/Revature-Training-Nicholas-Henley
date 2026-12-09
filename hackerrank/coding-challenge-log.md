@@ -19,6 +19,7 @@ Only completed challenges are recorded — no partial or attempted problems.
 |-----|----------------|------------|----------------|----------|------------|
 | 1   | Java Factory Pattern | Easy | 12/7/2026 | Java | Hackerrank  |
 | 2   | Java Loops I | Easy | 12/8/2026 | Java | Hackerrank |
+| 3 | Java BigDecimal | Medium | 12/9/2026 | Java | Hackerrank |
 
 ## Weekly Summary
 
