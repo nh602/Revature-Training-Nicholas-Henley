@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To-Do App</title>
+<style>
+  body { font-family: sans-serif; max-width: 400px; margin: 40px auto; background: #1e1e1e; color: #e0e0e0; }
+  input, button { background: #2d2d2d; color: #e0e0e0; border: 1px solid #555; padding: 6px 10px; border-radius: 4px; }
+  input[type=checkbox] { accent-color: #6ea8fe; }
+  button { cursor: pointer; }
+  button:hover { background: #3a3a3a; }
+  li { margin: 8px 0; }
+  .done { text-decoration: line-through; color: #888; }
+  #message { color: #6ea8fe; }
+</style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+
+  <input id="taskInput" placeholder="Enter a task">
+  <button id="addBtn">Add</button>
+  <p id="message"></p>
+
+  <ul id="taskList"></ul>
+
+<script>
+  const MAX_LENGTH = 100;
+  const tasks = [];  // each task: { text, completed }
+
+  const input = document.getElementById('taskInput');
+  const addBtn = document.getElementById('addBtn');
+  const message = document.getElementById('message');
+  const list = document.getElementById('taskList');
+
+  function addTask() {
+    const text = input.value.trim();
+
+    if (text === '') {
+      message.textContent = 'Please enter a task.';
+      return;
+    }
+    if (text.length > MAX_LENGTH) {
+      message.textContent = 'Task must be ' + MAX_LENGTH + ' characters or fewer.';
+      return;
+    }
+
+    tasks.push({ text: text, completed: false });
+    input.value = '';
+    message.textContent = 'Task added.';
+    showTasks();
+  }
+
+  function toggleTask(index) {
+    tasks[index].completed = !tasks[index].completed;
+    message.textContent = tasks[index].completed ? 'Task completed.' : 'Task marked as not completed.';
+    showTasks();
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    message.textContent = 'Task deleted.';
+    showTasks();
+  }
+
+  function showTasks() {
+    list.innerHTML = '';
+
+    tasks.forEach(function (task, index) {
+      const li = document.createElement('li');
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = task.completed;
+      checkbox.addEventListener('change', function () { toggleTask(index); });
+
+      const label = document.createElement('span');
+      label.textContent = ' ' + task.text + ' ';
+      if (task.completed) label.className = 'done';
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.addEventListener('click', function () { deleteTask(index); });
+
+      li.append(checkbox, label, deleteBtn);
+      list.appendChild(li);
+    });
+  }
+
+  addBtn.addEventListener('click', addTask);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') addTask();
+  });
+</script>
+</body>
+</html>
