@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login Form - Event Listener Demo</title>
+    </head>
+    <body style="background: rgb(10, 10, 10); color: white;">
+        <h2>Login Form</h2>
+
+        <form id="loginForm">
+
+            <label>Username:</label>
+            <input type="text" id="username" placeholder="Enter username">
+            <br><br>
+
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <br><br>
+
+            <button type="submit">Login</button>
+            <button type="reset">Reset</button>
+
+        </form>
+
+        <p id="message"></p>
+        <p id="passwordLength"></p>
+
+        <script>
+            let loginFormEl = document.getElementById("loginForm");
+            let usernameEl = document.getElementById("username");
+            let passwordEl = document.getElementById("password");
+            let msgEl = document.getElementById("message");
+            let pwLengthEl = document.getElementById("passwordLength");
+
+            loginFormEl.addEventListener("submit", (event) => {
+                // Stop the page from reloading on submit
+                event.preventDefault();
+
+                if (usernameEl.value !== "" && passwordEl.value !== "") {
+                    msgEl.innerHTML = `Login Successful; Welcome ${usernameEl.value}!`;
+                } else {
+                    msgEl.innerHTML = `Invalid username and/or password`;
+                }
+            });
+
+            // Clear the message when the form is reset
+            loginFormEl.addEventListener("reset", () => {
+                msgEl.innerHTML = "";
+                pwLengthEl.innerHTML = "";
+            });
+
+            // Adding listener on username element for
+            // the event "input" to display entered username.
+            // Shows the message in the message element.
+            usernameEl.addEventListener("input", (event) => {
+                msgEl.innerHTML = `Username is ${usernameEl.value}`;
+            });
+
+            // Show the password length each time a key is released
+            passwordEl.addEventListener("keyup", (event) => {
+                pwLengthEl.innerHTML = `Password length is ${passwordEl.value.length}`;
+            });
+        </script>
+    </body>
+</html>
