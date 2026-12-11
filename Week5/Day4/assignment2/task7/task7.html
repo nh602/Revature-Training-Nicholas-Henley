@@ -8,8 +8,14 @@
   <body>
     <label for="post-id">Post ID:</label>
     <input id="post-id" type="number" min="1" value="1" />
-    <button id="load-post" type="button">Load Post</button>
-    <button id="test-example-ids" type="button">Test IDs 1, 50, 999</button>
+    <button id="load-post" type="button" onclick="loadPost()">Load Post</button>
+    <button
+      id="test-example-ids"
+      type="button"
+      onclick="testExampleIds()"
+    >
+      Test IDs 1, 50, 999
+    </button>
     <div id="result"></div>
     <script src="task7.js"></script>
   </body>

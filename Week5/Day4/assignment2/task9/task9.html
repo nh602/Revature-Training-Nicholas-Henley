@@ -8,8 +8,10 @@
   <body>
     <label for="post-id">Post ID:</label>
     <input id="post-id" type="number" min="1" value="1" />
-    <button id="load-post" type="button">Load Post</button>
-    <button id="load-three" type="button">Load Posts 1, 2, 3</button>
+    <button id="load-post" type="button" onclick="loadPost()">Load Post</button>
+    <button id="load-three" type="button" onclick="loadPostsSequentially()">
+      Load Posts 1, 2, 3
+    </button>
     <div id="loading" hidden>Loading...</div>
     <div id="result"></div>
     <script src="task9.js"></script>
