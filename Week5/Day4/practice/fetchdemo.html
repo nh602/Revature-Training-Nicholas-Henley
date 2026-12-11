@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Fetch Demo</h2>
+    <button onclick="getuser()">Get User</button>
+
+    <div id="result">
+
+    </div>
+
+    <script>
+        function getuser() {
+            fetch("https://jsonplaceholder.typicode.com/users")
+                .then((response) => {
+                    response.json()
+                    .then(data => {
+                        let output = "";
+                        data.forEach(user => {
+                            output += "<p>";
+                            output += "ID: " + user.id + "<br>";
+                            output += "Name: " + user.name + "<br>";
+                            output += "Username: " + user.username + "<br>";
+                            output += "Email: " + user.email + "<br>";
+                            output += "Address: " + user.address.street + ", " +
+                                user.address.suite + ", " + user.address.city + ", " +
+                                user.address.zipcode + "<br>";
+                            output += "Geo: " + user.address.geo.lat + ", " +
+                                user.address.geo.lng + "<br>";
+                            output += "Phone: " + user.phone + "<br>";
+                            output += "Website: " + user.website + "<br>";
+                            output += "Company: " + user.company.name + "<br>";
+                            output += "Catch Phrase: " + user.company.catchPhrase + "<br>";
+                            output += "BS: " + user.company.bs;
+                            output += "</p><hr>";
+                    });
+                    document.getElementById("result").innerHTML = output;
+                })
+            })
+            .catch(error => {
+                console.log(`Error: ${error}`);
+            })
+        }
+    </script>
+</body>
+</html>

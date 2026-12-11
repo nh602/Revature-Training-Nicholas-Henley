@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main">
+        <h1 id="title">Hello World!</h1>
+        <p id="hint">This is a simple paragraph.</p>
+        <button type="button" onclick="insertElement()">Insert Element</button>
+        <button type="button" onclick="getElement()">Get Element</button> 
+        <button type="button" onclick="setElement()">Set Element</button>       
+        <button type="button" onclick="deleteElement()">Delete Element</button>       
+    </div>
+    
+    <script>
+        function insertElement() {
+            let newDiv = document.createElement("div");
+            let newContent = document.createTextNode("Hello, world!");
+            
+            newDiv.appendChild(newContent);
+            
+            let currentDiv = document.getElementById("main");
+            document.body.appendChild(newDiv, currentDiv); // this does not append new div to currentdiv
+        }
+
+        function getElement() {
+            let mainDiv = document.getElementById("main");
+            let content = mainDiv.innerHTML;
+            let text = mainDiv.textContent;
+
+            alert(content);
+            alert(text);
+        }
+
+        function setElement() {
+            let mainDiv = document.getElementById("main");
+            mainDiv.insertAdjacentHTML("afterend", "<p>Fine, thank you</p>");
+
+            /*
+            let p = document.getElementById("hint");
+            p.textContent = "Fine, thank you";
+            */
+        }
+
+        function deleteElement() {
+            let main = document.getElementById("main");
+            let hint = document.getElementById("hint");
+            main.removeChild(hint);
+        }
+    </script>
+</body>
+</html>

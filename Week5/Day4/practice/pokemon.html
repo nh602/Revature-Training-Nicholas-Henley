@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            border: 1px solid white;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <template id="card-template">
+            <div class="card">
+                <h3 class="card-title"></h3>
+                <img class="card-img">
+            </div>
+        </template>
+    </div>
+    
+
+    <script>
+        async function getData() {
+            for(let i = 1; i <= 151; i++){
+                try {
+                    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${i}/`)
+                    if(!res.ok) throw new Error(res.status);
+
+                    const data = await res.json();
+                    createCard(data);
+                } catch (err) {
+                    console.log(err);
+                }
+            }
+        }
+
+        getData();
+        
+
+        function createCard(pokemon) {
+            const template = document.getElementById('card-template');
+            const container = document.getElementById('container');
+
+            const clone = template.content.cloneNode(true);
+
+            clone.querySelector('.card-title').textContent = `#${pokemon.id} ${pokemon.name}`;
+            clone.querySelector('.card-img').src = pokemon.sprites.front_default;
+
+            container.appendChild(clone);
+        }
+    </script>
+</body>
+</html>
