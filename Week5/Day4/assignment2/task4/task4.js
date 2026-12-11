@@ -14,20 +14,12 @@ function checkStock(item, qty) {
 
 console.log("Checking stock...");
 
-checkStock("pen", 5)
-  .then(console.log)
-  .catch(console.error)
-  .finally(() => console.log("Stock check complete"));
-
-checkStock("book", 2)
-  .then(console.log)
-  .catch(console.error)
-  .finally(() => console.log("Stock check complete"));
-
-checkStock("bag", 1)
-  .then(console.log)
-  .catch(console.error)
-  .finally(() => console.log("Stock check complete"));
+for (let item in stock) {
+    checkStock(item, stock[item])
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err))
+        .finally(() => console.log("Stock Check Complete")); 
+}
 
 // All three promises start immediately and their timers finish after one second.
 // Each .then/.catch runs when its own promise settles, then its .finally runs.
