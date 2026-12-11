@@ -1,6 +1,4 @@
 const postIdInput = document.getElementById("post-id");
-const loadPostButton = document.getElementById("load-post");
-const loadThreeButton = document.getElementById("load-three");
 const loading = document.getElementById("loading");
 const result = document.getElementById("result");
 
@@ -50,8 +48,6 @@ async function loadPostsSequentially() {
   }
 }
 
-loadPostButton.addEventListener("click", () => {
+function loadPost() {
   getPostAsync(postIdInput.value);
-});
-
-loadThreeButton.addEventListener("click", loadPostsSequentially);
+}

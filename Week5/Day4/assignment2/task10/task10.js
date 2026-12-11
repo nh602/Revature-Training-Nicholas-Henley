@@ -1,5 +1,4 @@
 const userIdInput = document.getElementById("user-id");
-const showDashboardButton = document.getElementById("show-dashboard");
 const result = document.getElementById("result");
 
 async function fetchJson(url) {
@@ -63,8 +62,6 @@ async function compareSequentialRequests(id) {
     console.timeEnd("Sequential awaits");
   }
 }
-
-showDashboardButton.addEventListener("click", showDashboard);
 
 // Promise.all starts all three requests together, while sequential awaits wait
 // for each response before starting the next. In a typical run, Promise.all

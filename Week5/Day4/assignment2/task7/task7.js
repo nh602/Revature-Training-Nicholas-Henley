@@ -1,6 +1,4 @@
 const postIdInput = document.getElementById("post-id");
-const loadPostButton = document.getElementById("load-post");
-const testExampleIdsButton = document.getElementById("test-example-ids");
 const result = document.getElementById("result");
 
 function getPost(id) {
@@ -27,16 +25,16 @@ function getPost(id) {
     });
 }
 
-loadPostButton.addEventListener("click", () => {
+function loadPost() {
   getPost(postIdInput.value);
-});
+}
 
-testExampleIdsButton.addEventListener("click", () => {
+function testExampleIds() {
   [1, 50, 999].reduce(
     (previous, id) => previous.then(() => getPost(id)),
     Promise.resolve(),
   );
-});
+}
 
 // fetch() resolves for HTTP error responses such as 404; it rejects only for
 // network or other failures. The res.ok check is therefore needed to detect 404.

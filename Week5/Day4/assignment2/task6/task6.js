@@ -1,5 +1,4 @@
 const result = document.getElementById("result");
-const loadUsersButton = document.getElementById("load-users");
 
 function loadUsers() {
   result.textContent = "Loading...";
@@ -33,4 +32,3 @@ function loadUsers() {
     });
 }
 
-loadUsersButton.addEventListener("click", loadUsers);
