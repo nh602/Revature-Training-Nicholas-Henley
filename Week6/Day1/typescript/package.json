@@ -1,0 +1,12 @@
+{
+  "name": "typescript-practice",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node dist/enum-string.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "enums-lab",
+  "version": "1.0.0",
+  "description": "*AI-Enabled Java Full Stack Development · TypeScript*",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsc && node dist/enums-lab.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
