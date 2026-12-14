@@ -99,3 +99,8 @@ function toOrderStatus(input: string): OrderStatus | undefined {
 
 console.log("8.", toOrderStatus("DELIVERED"), toOrderStatus("LOST"));
 
+/*
+Numeric enum should be used when you have a hierarchy and want to be able to 
+compare greater than / less than. String enum is best when you want to easily define
+statuses returned from an API or system for simple comparison / reverse mapping uses.
+*/
