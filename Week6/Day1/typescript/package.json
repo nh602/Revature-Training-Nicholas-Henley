@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "tsc",
-    "start": "tsc && node dist/enum-string.js"
+    "start": "tsc && node dist/classes.js"
   },
   "devDependencies": {
     "typescript": "^7.0.2"
