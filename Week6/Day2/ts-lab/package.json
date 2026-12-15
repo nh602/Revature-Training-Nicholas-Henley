@@ -1,0 +1,22 @@
+{
+  "name": "ts-lab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "lab1": "tsc && node dist/lab1.js",
+    "lab2": "tsc && node dist/lab2.js",
+    "lab3": "tsc && node dist/lab3.js",
+    "lab4": "tsc && node dist/lab4.js",
+    "lab5": "tsc && node dist/lab5.js",
+    "lab6": "tsc && node dist/lab6.js",
+    "lab7": "tsc && node dist/lab7.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
