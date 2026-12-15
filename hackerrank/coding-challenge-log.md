@@ -23,10 +23,11 @@ Only completed challenges are recorded — no partial or attempted problems.
 | 4 |  Java Stdin and Stdout I | Easy | 12/10/2026 | Java | Hackerrank |
 | 5 | Welcome to Java! | Easy | 12/11/2026 | Java | Hackerrank |
 | 6 | Java Output Formatting | Easy | 12/14/2026 | Java | Hackerrank |
+| 7 | Java Regex | Medium | 12/15/2026 | Java | Hackerrank |
 
 ## Weekly Summary
 
 | Week | Dates (Mon–Fri)     | Completed | Easy | Medium | Hard | Notes |
 |------|---------------------|-----------|------|--------|------|-------|
 | 1    | 2026-12-07 – 12-11  | 5 / 5     | 2    | 1      | 0    | Tried to complete mediums but couldn't in time      |
-| 2    | 2026-12-14 - 12-18 | 1/5 | 1  | 0 | 0 | |
+| 2    | 2026-12-14 - 12-18 | 1/5 | 1  | 1 | 0 | |
