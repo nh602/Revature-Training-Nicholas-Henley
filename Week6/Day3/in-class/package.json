@@ -1,0 +1,19 @@
+{
+  "name": "in-class",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "asconst": "tsc && node dist/asconst.js",
+    "typeguard": "tsc && node dist/typeguard.js",
+    "interfacevstype": "tsc && node dist/interfacevstype.js",
+    "decorators": "npx tsx decorators.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
