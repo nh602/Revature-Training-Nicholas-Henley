@@ -24,10 +24,14 @@ Only completed challenges are recorded — no partial or attempted problems.
 | 5 | Welcome to Java! | Easy | 12/11/2026 | Java | Hackerrank |
 | 6 | Java Output Formatting | Easy | 12/14/2026 | Java | Hackerrank |
 | 7 | Java Regex | Medium | 12/15/2026 | Java | Hackerrank |
+| 8 | Longest Substring Without Repeating Characters | Medium | 12/16/2026 | Java | Leetcode |
+| 9 | Longest Palindromic Substring | Medium | 12/17/2026 | Java | Leetcode |
+| 10 | Two Sum | Easy | 12/18/2026 | Java | Leetcode |
+
 
 ## Weekly Summary
 
 | Week | Dates (Mon–Fri)     | Completed | Easy | Medium | Hard | Notes |
 |------|---------------------|-----------|------|--------|------|-------|
 | 1    | 2026-12-07 – 12-11  | 5 / 5     | 2    | 1      | 0    | Tried to complete mediums but couldn't in time      |
-| 2    | 2026-12-14 - 12-18 | 1/5 | 1  | 1 | 0 | |
+| 2    | 2026-12-14 - 12-18 | 2/5 | 2  | 3 | 0 | |
