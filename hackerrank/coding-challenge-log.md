@@ -27,11 +27,14 @@ Only completed challenges are recorded — no partial or attempted problems.
 | 8 | Longest Substring Without Repeating Characters | Medium | 12/16/2026 | Java | Leetcode |
 | 9 | Longest Palindromic Substring | Medium | 12/17/2026 | Java | Leetcode |
 | 10 | Two Sum | Easy | 12/18/2026 | Java | Leetcode |
-
+| 11 | Java Dequeue | Medium | 12/21/2026 | Java | Hackerrank |
+| 12 | Tag Content Extractor | Medium | 12/22/2026 | Java | Hackerrank |
+| 13 | Java Regex 2 - Duplicate Words | Medium | 12/23/2026 | Java | Hackerrank |
 
 ## Weekly Summary
 
 | Week | Dates (Mon–Fri)     | Completed | Easy | Medium | Hard | Notes |
 |------|---------------------|-----------|------|--------|------|-------|
 | 1    | 2026-12-07 – 12-11  | 5 / 5     | 2    | 1      | 0    | Tried to complete mediums but couldn't in time      |
-| 2    | 2026-12-14 - 12-18 | 2/5 | 2  | 3 | 0 | |
+| 2    | 2026-12-14 - 12-18 | 5/5 | 2  | 3 | 0 | |
+| 3    | 2026-12-21 - 12-24 | 4/4 | 2 | 2 | 0 | Christmas holiday so only 4 days out of week |
