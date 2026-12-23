@@ -1,0 +1,8 @@
+<h1 style="color: green">Heading</h1>
+<h1 [style.color] = 'specialColor'>Special color heading</h1>
+
+<!-- Change style based on hasError bool -->
+<h1 [style.color]="hasError ? 'red':'green'">Some other heading</h1>
+
+<!-- Custom Style class -->
+<h1 [ngStyle]="customStyle">Style Binding Class</h1>

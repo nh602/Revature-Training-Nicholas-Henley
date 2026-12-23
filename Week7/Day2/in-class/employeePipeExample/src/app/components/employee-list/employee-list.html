@@ -1,0 +1,25 @@
+<h2 class="text-center">All Employees</h2>
+
+
+<table class="table table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Salary</th>
+            <th>Date of Birth</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(employee of employees; track employee.id){
+            <tr>
+                <td>{{ employee.id | uppercase }}</td>
+                <td>{{ employee.name | titlecase }}</td>
+                <td>{{ employee.gender }}</td>
+                <td>{{ employee.salary | currency }}</td>
+                <td>{{ employee.dateOfBirth | date:'mediumDate' }}</td>
+            </tr>
+        }
+    </tbody>
+</table>

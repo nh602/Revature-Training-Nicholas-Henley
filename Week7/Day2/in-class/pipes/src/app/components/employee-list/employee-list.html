@@ -1,0 +1,32 @@
+<h1>{{ name }}</h1>
+<h1>{{ name | uppercase }}</h1>
+<h1>{{ name | lowercase }}</h1>
+<h1>{{ name | titlecase }}</h1>
+
+<h1>{{ person | json }}</h1>
+
+<h1>{{ 0.5 | percent }}</h1>
+
+<h1>{{ 1000 | currency }}</h1>
+
+<!-- Choose the currency displayed -->
+<h1>{{ 1000 | currency:'USD' }}</h1>
+<h1>{{ 1000 | currency:'GBP' }}</h1>
+<h1>{{ 1000 | currency:'INR' }}</h1>
+
+<!-- Shows currency code instead of symbol -->
+<h1>{{ 1000 | currency:'INR':'code' }}</h1>
+
+<!-- Number formatting -->
+<h1>{{12.34 | number: '1.1-2'}}</h1>
+<h1>{{12.34 | number: '3.3-4'}}</h1>
+
+<!-- Rounded -->
+<h1>{{12.346 | number: '2.1-2'}}</h1>
+
+<!-- Dates -->
+<h1>{{currentDate}}</h1>
+
+<h1>{{currentDate | date:'shortDate'}}</h1>
+<h1>{{currentDate | date:'longDate'}}</h1>
+<h1>{{currentDate | date:'mediumTime'}}</h1>

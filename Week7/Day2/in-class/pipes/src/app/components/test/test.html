@@ -1,0 +1,7 @@
+<!-- <ul>
+    <li *ngFor="let name of names">{{name}}</li>
+</ul> -->
+
+@for(name of names; track name) {
+    <li>{{name}}</li>
+}

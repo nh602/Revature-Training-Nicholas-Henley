@@ -1,0 +1,21 @@
+<button id="b1" (click)="onClickHandler($event)">Click</button>
+<button id="b2" (dblclick)="onClickHandler($event)">Double Click</button>
+
+<br>
+<br>
+
+<h1>Welcome {{ name }}</h1>
+<button (click)="onLoginHandler()">Login</button>
+
+<br>
+<br>
+<h1>{{ message }}</h1>
+<input type="text" #mytext />
+<button (click)="onSendHandler(mytext)">Send</button>
+
+
+<br>
+<br>
+
+<textarea #myinput rows="4" cols="50" (keypress)="onKeyPressHandler(myinput)"></textarea>
+<h1>{{ msg.length }}</h1>

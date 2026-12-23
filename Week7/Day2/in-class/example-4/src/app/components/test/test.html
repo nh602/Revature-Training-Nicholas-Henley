@@ -1,0 +1,13 @@
+<h1 class="text-success">Heading</h1>
+
+<h1 [class]="successClass">Some Heading</h1>
+
+<!-- Can change variable to trigger text-danger on/off -->
+<h1 [class.text-danger]="hasError">Some Other Heading</h1>
+
+<!-- Class is-invalid and d-none are only applied when hasError is true -->
+<input type="text" class="form-control" [class.is-invalid]="hasError"/>
+<small class="text-danger" [class.d-none]="!hasError">*Name is Required</small>
+
+<!-- Special class -->
+ <h1 [ngClass]="customClass">Custom class heading</h1>

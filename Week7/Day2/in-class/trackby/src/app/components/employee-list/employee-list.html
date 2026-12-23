@@ -1,0 +1,20 @@
+<h2 class="text-center">All Employees</h2>
+
+<button class="btn btn-primary" (click)="refreshData()">Refresh Data</button>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Position</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let employee of employees; trackBy: trackById">
+            <td>{{employee.id}}</td>
+            <td>{{employee.name}}</td>
+            <td>{{employee.position}}</td>
+        </tr>
+    </tbody>
+</table>
