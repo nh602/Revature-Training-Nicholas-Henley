@@ -3,7 +3,7 @@ import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Data } from '../../services/data';
-import { Product } from '../../models/product';
+import { IProduct } from '../../models/product';
 
 @Component({
   imports: [CurrencyPipe, RouterLink],
@@ -14,10 +14,10 @@ import { Product } from '../../models/product';
 export class ProductList {
   private data = inject(Data);
 
-  products = signal<Product[]>([]);
+  products = signal<IProduct[]>([]);
 
   constructor() {
-    (this.data.getProducts() as Observable<Product[]>).subscribe((products) => {
+    (this.data.getProducts() as Observable<IProduct[]>).subscribe((products) => {
       this.products.set(products);
     });
   }

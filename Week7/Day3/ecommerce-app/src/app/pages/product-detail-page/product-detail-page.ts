@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ProductDetail } from '../../components/product-detail/product-detail';
-import { Product } from '../../models/product';
+import { IProduct } from '../../models/product';
 
 @Component({
   imports: [ProductDetail],
@@ -9,5 +9,5 @@ import { Product } from '../../models/product';
   templateUrl: './product-detail-page.html',
 })
 export class ProductDetailPage {
-  product = signal<Product | null>(null);
+  product = signal<IProduct | null>(null);
 }

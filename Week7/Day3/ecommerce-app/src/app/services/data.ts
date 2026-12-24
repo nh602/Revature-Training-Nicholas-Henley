@@ -1,6 +1,6 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Product } from '../models/product';
+import { IProduct } from '../models/product';
 
 @Service()
 export class Data {
@@ -11,6 +11,6 @@ export class Data {
     }
 
     getProduct(id: number) {
-        return this.http.get<Product>(`https://fakestoreapi.com/products/${id}`);
+        return this.http.get<IProduct>(`https://fakestoreapi.com/products/${id}`);
     }
 }
