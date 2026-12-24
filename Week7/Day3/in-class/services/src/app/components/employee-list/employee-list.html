@@ -1,0 +1,16 @@
+<table class="table table-bordered">
+    <thead>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Position</th>
+    </thead>
+    <tbody>
+        @for(employee of employees; track employee.id ){
+            <tr>
+                <td>{{employee.id}}</td>
+                <td>{{employee.name}}</td>
+                <td>{{employee.position}}</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,16 @@
+<table class="table-dark">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(photo of photos(); track photo.id){
+            <tr>
+                <td>{{photo.title}}</td>
+                <td><img src={{photo.url}}></td>
+            </tr>
+        }
+    </tbody>
+</table>
