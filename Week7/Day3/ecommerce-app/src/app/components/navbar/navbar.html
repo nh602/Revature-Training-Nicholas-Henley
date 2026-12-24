@@ -36,10 +36,15 @@
       </li>
     </ul>
     <ul class="navbar-nav ml-auto align-items-lg-center">
+      @if(auth.isLoggedIn()){
+        <li class="nav-item"><button class="btn btn-primary bg-red" (click)="auth.logout()">Logout</button></li>
+      }
+      @else {
+        <li class="nav-item"><a class="btn btn-primary">Login</a></li>
+      }
       <li class="nav-item">
         <a class="nav-link" [routerLink]="['/cart']">Cart ({{ cart.count() }})</a>
       </li>
-
     </ul>
     
   </div>

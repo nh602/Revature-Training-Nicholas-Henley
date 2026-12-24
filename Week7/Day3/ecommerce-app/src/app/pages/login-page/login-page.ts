@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, Validators, FormBuilder } from '@angular/forms';
 import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule, CommonModule],
@@ -16,6 +17,8 @@ export class LoginPage {
   // })
   private fb = inject(FormBuilder);
   private auth = inject(Auth);
+
+  private router = inject(Router);
 
   loginForm = this.fb.group({
     // email: this.fb.control<string | null>(null, [
@@ -56,7 +59,11 @@ export class LoginPage {
     }
 
     this.auth.login(username, password).subscribe({
-      next: (response) => console.log(response),
+      next: (response) => {
+        localStorage.setItem('token', response.token);
+        console.log(response);
+        this.router.navigate(['/']);
+      },
       error: (error) => console.error(error),
     });
   }

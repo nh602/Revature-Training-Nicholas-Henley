@@ -30,6 +30,7 @@ describe('LoginPage', () => {
 
   it('should submit the username and password', () => {
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    localStorage.clear();
     component.loginForm.setValue({
       username: 'test-user',
       password: 'secret1',
@@ -39,6 +40,7 @@ describe('LoginPage', () => {
 
     expect(authMock.login).toHaveBeenCalledWith('test-user', 'secret1');
     expect(consoleSpy).toHaveBeenCalledWith({ token: 'test-token' });
+    expect(localStorage.getItem('token')).toBe('test-token');
     consoleSpy.mockRestore();
   });
 });
