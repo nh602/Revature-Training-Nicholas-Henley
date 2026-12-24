@@ -1,1 +1,107 @@
-<p>register-page works!</p>
+<div class="container">
+    <div class="row">
+        <div class="col-md-3"></div>
+        <div class="col-md-6 g-2">
+            <div class="wrapper">
+                <h2 class="text-center">Register</h2>
+                <hr>
+                <form #registerForm="ngForm" (submit)="onSubmitHandler()">
+                    <div class="form-group">
+                        <label for="">First Name</label>
+                        <input
+                            required
+                            #firstName="ngModel"
+                            name="firstName"
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="userModel.firstName"
+                            [class.is-invalid]="firstName.invalid && firstName.touched"
+                        >
+                        <small  [class.d-none]="!firstName.invalid || !firstName.touched" class="text-danger">First name is
+                            required</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Password</label>
+                        <input
+                            name="password"
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="userModel.password"
+                            minlength="6"
+                            #password="ngModel"
+                            required
+                            [class.is-invalid]="password.invalid && password.touched"
+                        >
+                        @if (password.invalid && password.touched) {
+                            <div class="d-flex flex-column">
+                                @if (password.errors?.['required']) {
+                                    <small class="text-danger">Password is required</small>
+                                }
+                                @if (password.errors?.['minlength']) {
+                                    <small class="text-danger">Password must be 6 characters or longer</small>
+                                }
+                            </div>
+                        }
+                    </div>
+                    <div class="form-group">
+                        <label for="">Email</label>
+                        <input
+                            name="email"
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="userModel.email"
+                            #email="ngModel"
+                            pattern="[a-z0-9._%+_]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                            [class.is-invalid]="email.invalid && email.touched"
+                            required
+                        >
+                        @if (email.invalid && email.touched) {
+                            <div class="d-flex flex-column">
+                                @if (email.errors?.['required']) {
+                                    <small class="text-danger">Email is required</small>
+                                }
+                                @if (email.errors?.['pattern']) {
+                                    <small class="text-danger">Email must be a valid email address</small>
+                                }
+                            </div>
+                        }
+                    </div>
+                    <div class="form-group">
+                        <label for="">Mobile</label>
+                        <input
+                            name="mobile"
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="userModel.mobile"
+                            [class.is-invalid]="mobile.invalid && mobile.touched"
+                            #mobile="ngModel"
+                            pattern="^(\+1[-.\s]?)?(\(?[2-9](?!11)\d{2}\)?[-.\s]?)[2-9](?!11)\d{2}[-.\s]?\d{4}$"
+                            required
+                        >
+                        @if (mobile.invalid && mobile.touched) {
+                            <div class="d-flex flex-column">
+                                @if (mobile.errors?.['required']) {
+                                    <small class="text-danger">Mobile is required</small>
+                                }
+                                @if (mobile.errors?.['pattern']) {
+                                    <small class="text-danger">Mobile must match a common mobile format e.g. (555) 333-2222</small>
+                                }
+                            </div>
+                        }
+                    </div>
+                    <br>
+                    <input
+                        type="submit"
+                        class="btn btn-primary w-100"
+                        value="Register"
+                        [disabled]="registerForm.invalid"
+                    >
+                </form>
+                <br>
+                <p class="text-center">Already have an account? <a
+                        href="/login">Login Here</a></p>
+            </div>
+        </div>
+        <div class="col-md-3"></div>
+    </div>
+</div>
