@@ -9,6 +9,10 @@
             <h2>{{product()?.title}}</h2>
             <p>{{product()?.description}}</p>
             <h2>{{ product()?.price | currency }}</h2>
+            <button class="btn btn-primary" (click)="addToCart()">Add To Cart</button>
+            @if(added()) {
+                <p class="text-success mt-2">Added to cart!</p>
+            }
         </div>
     </div>
 </div>

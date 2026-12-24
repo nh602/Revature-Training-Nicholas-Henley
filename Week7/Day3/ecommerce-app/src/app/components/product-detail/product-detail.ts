@@ -5,6 +5,7 @@ import { IProduct } from '../../models/product';
 import { Data } from '../../services/data';
 import { CommonModule } from '@angular/common';
 import { filter, map, switchMap } from 'rxjs';
+import { CartStore } from '../../services/cart-store';
 
 @Component({
   imports: [CommonModule],
@@ -16,6 +17,8 @@ export class ProductDetail {
   product = signal<IProduct | null>(null);
   private data = inject(Data);
   private route = inject(ActivatedRoute);
+  private cartStore = inject(CartStore);
+  added = signal(false);
 
   constructor() {
     this.route.paramMap.pipe(
@@ -26,5 +29,14 @@ export class ProductDetail {
     ).subscribe((product) => {
       this.product.set(product);
     });
+  }
+
+  addToCart() {
+    const product = this.product();
+
+    if(product){ 
+      this.cartStore.addToCart(product);
+      this.added.set(true);
+    }
   }
 }
