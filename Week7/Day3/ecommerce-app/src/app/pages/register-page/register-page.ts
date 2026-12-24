@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IUser } from '../../models/user';
+import { Auth } from '../../services/auth';
 
 @Component({
   imports: [FormsModule, CommonModule],
@@ -12,8 +13,11 @@ import { IUser } from '../../models/user';
 export class RegisterPage {
 
   userModel: IUser = {}
+  auth = inject(Auth);
 
   onSubmitHandler() {
-    console.log(this.userModel);
+    this.auth.register(this.userModel.firstName!, this.userModel.email!, this.userModel.password!).subscribe((res) => {
+      console.log(res);
+    })
   }
 }
