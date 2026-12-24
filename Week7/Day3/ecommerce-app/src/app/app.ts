@@ -1,14 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HomePage } from './pages/home-page/home-page';
-import { ProductPage } from './pages/product-page/product-page';
+import { Navbar } from './components/navbar/navbar';
 
 @Component({
-  imports: [RouterOutlet, HomePage, ProductPage],
+  imports: [Navbar, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('food-delivery-app');  
-}
+export class App {}

@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { ProductDetail } from '../../components/product-detail/product-detail';
+import { Product } from '../../models/product';
 
 @Component({
-  imports: [],
+  imports: [ProductDetail],
   selector: 'app-product-detail-page',
   styleUrl: './product-detail-page.css',
   templateUrl: './product-detail-page.html',
 })
-export class ProductDetailPage {}
+export class ProductDetailPage {
+  product = signal<Product | null>(null);
+}

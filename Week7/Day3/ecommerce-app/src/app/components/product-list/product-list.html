@@ -1,20 +1,20 @@
 <div class="container">
-  <h2 class="text-center">All Products</h2>
+  <h2 class="text-center mb-4">All Products</h2>
 
   <div class="row">
     @for (product of products(); track product.id) {
       <div class="col-sm-3 mb-4">
         <div class="card h-100">
           <div class="ratio ratio-4x3">
-            <img [src]="product.image" class="card-img-top object-fit-contain" alt="{{ product.title }}">
+            <img [src]="product.image" class="card-img-top object-fit-contain p-2" alt="{{ product.title }}">
           </div>
           <div class="card-body">
-            <h5 class="card-title">{{ product.title }}</h5>
-            <p class="card-text">
-              {{ product.description }}
-            </p>
-            <h2>{{ product.price | currency }}</h2>
-            <a href="#" class="btn btn-primary">Show Details</a>
+            <h5 class="card-title product-title">{{ product.title }}</h5>
+            <div class="mt-auto">
+              <span class="badge text-bg-secondary mb-2">{{ product.category }}</span>
+              <h2>{{ product.price | currency }}</h2>
+              <a [routerLink]="['/products', product.id]" class="btn btn-primary w-100">Show Details</a>
+            </div>
           </div>
         </div>
       </div>
