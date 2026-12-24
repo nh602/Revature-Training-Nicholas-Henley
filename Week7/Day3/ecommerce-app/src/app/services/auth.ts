@@ -10,6 +10,6 @@ export class Auth {
     }
 
     login(username: string, password: string){
-        return this.http.post('https://fakestoreapi.com/users/login', {username, password});
+        return this.http.post('https://fakestoreapi.com/auth/login', {username, password});
     }
 }
