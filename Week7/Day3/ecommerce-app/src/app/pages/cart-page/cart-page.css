@@ -43,3 +43,18 @@
 .cart-item-info p {
     margin: 0;
 }
+
+.cart-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    font-size: 1.25rem;
+}
+
+.cart-total-amount {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+}

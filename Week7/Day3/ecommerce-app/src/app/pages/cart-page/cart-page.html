@@ -16,7 +16,13 @@
                     <button class="btn btn-primary" (click)="cart.removeFromCart(item.product)">Remove</button>
                 </div>
             }
-            
+            <div class="cart-total">
+                <div class="cart-total-amount">
+                    <strong>Total:</strong>
+                    <span>{{ cart.total() | currency }}</span>
+                </div>
+                <button class="btn btn-primary" (click)="checkout()">Checkout</button>
+            </div>
         }
     </div>
 </div>

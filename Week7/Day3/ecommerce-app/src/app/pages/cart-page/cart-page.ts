@@ -11,4 +11,8 @@ import { RouterLink } from '@angular/router';
 })
 export class CartPage {
   cart = inject(CartStore);
+
+  checkout() {
+    console.log(this.cart.items());
+  }
 }
