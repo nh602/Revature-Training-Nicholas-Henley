@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { ReactiveFormsModule, FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
+import { ReactiveFormsModule, Validators, FormBuilder } from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
   imports: [ReactiveFormsModule, CommonModule],
@@ -14,14 +15,26 @@ export class LoginPage {
   //   password: new FormControl('')
   // })
   private fb = inject(FormBuilder);
+  private auth = inject(Auth);
 
   loginForm = this.fb.group({
-    email: [null, [Validators.required, Validators.email]],
-    password: [null, [Validators.required, Validators.minLength(6)]]
+    // email: this.fb.control<string | null>(null, [
+    //   Validators.required,
+    //   Validators.email,
+    // ]),
+    username: this.fb.control<string | null>(null, [Validators.required]),
+    password: this.fb.control<string | null>(null, [
+      Validators.required,
+      Validators.minLength(6),
+    ]),
   })
 
-  get email() {
-    return this.loginForm.get('email');
+  // get email() {
+  //   return this.loginForm.get('email');
+  // }
+
+  get username() {
+    return this.loginForm.get('username');
   }
 
   get password() {
@@ -29,6 +42,22 @@ export class LoginPage {
   }
 
   onSubmitHandler() {
-    console.log(this.loginForm.value);
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    // const email = this.loginForm.controls.email.value;
+    const username = this.loginForm.controls.username.value;
+    const password = this.loginForm.controls.password.value;
+
+    if (username === null || password === null) {
+      return;
+    }
+
+    this.auth.login(username, password).subscribe({
+      next: (response) => console.log(response),
+      error: (error) => console.error(error),
+    });
   }
 }

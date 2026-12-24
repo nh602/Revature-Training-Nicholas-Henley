@@ -5,6 +5,7 @@
             <div class="wrapper">
                 <h2 class="text-center">Login</h2>
                 <form [formGroup]="loginForm" (submit)="onSubmitHandler()">
+                    <!--
                     <div class="form-group">
                         <label for="email">Email</label>
                         <input type="email" class="form-control" formControlName="email"
@@ -15,6 +16,18 @@
                             }
                             @if(email.errors['email']) {
                                 <small class="text-danger">Must be a valid email address</small>
+                            }
+                        }
+                    </div>
+                    -->
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" class="form-control" formControlName="username"
+                            [class.is-invalid]="username?.invalid && username?.touched">
+                        @if(username?.touched && username?.errors) {
+                            @if(username.errors['required']) {
+                                <small class="text-danger">Username is required</small>
                             }
                         }
                     </div>
