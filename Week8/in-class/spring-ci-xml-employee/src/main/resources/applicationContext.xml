@@ -4,14 +4,23 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
                            https://www.springframework.org/schema/beans/spring-beans.xsd">
+    
+    <bean id="ad1" class="com.cts.beans.Address">
+        <constructor-arg index="0" value="Downing Street"/>
+        <constructor-arg index="1" value="New York"/>
+        <constructor-arg index="2" value="New York"/>
+        <constructor-arg index="3" value="192271"/>
+    </bean>
     <bean id="emp1" class="com.cts.beans.Employee">
         <constructor-arg index="0" value="93"/>
         <constructor-arg index="1" value="Alice Margatroid"/>
         <constructor-arg index="2" value="99999.99"/>
+        <constructor-arg index="3" ref="ad1"/>
     </bean>
     <bean id="emp2" class="com.cts.beans.Employee">
         <constructor-arg index="0" value="94"/>
         <constructor-arg index="1" value="Rod Johnson"/>
         <constructor-arg index="2" value="999.32"/>
+        <constructor-arg index="3" ref="ad1"/>
     </bean>
 </beans>
