@@ -99,7 +99,7 @@
             <artifactId>exec-maven-plugin</artifactId>
             <version>3.5.0</version>
             <configuration>
-                <mainClass>com.revature.main.MainApp</mainClass>
+                <mainClass>com.cts.App</mainClass>
             </configuration>
         </plugin>
       </plugins>
