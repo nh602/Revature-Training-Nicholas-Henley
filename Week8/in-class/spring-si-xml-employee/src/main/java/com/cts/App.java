@@ -10,7 +10,7 @@ public class App {
             new ClassPathXmlApplicationContext("applicationContext.xml");
 
         Employee e1 = context.getBean( "emp1", Employee.class);
-        Employee e2 = context.getBean("emp2", Employee.class);
+        Employee e2 = context.getBean("emp1", Employee.class);
 
         e1.display();
         System.out.println(e1);

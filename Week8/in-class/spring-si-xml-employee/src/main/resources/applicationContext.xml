@@ -4,7 +4,7 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
                            https://www.springframework.org/schema/beans/spring-beans.xsd">
-    <bean id="emp1" class="com.cts.beans.Employee">
+    <bean id="emp1" class="com.cts.beans.Employee" scope="prototype">
         <property name="id" value="100"/>
         <property name="name" value="Joe Dirt"/>
         <property name="salary" value="9900.00"/>
