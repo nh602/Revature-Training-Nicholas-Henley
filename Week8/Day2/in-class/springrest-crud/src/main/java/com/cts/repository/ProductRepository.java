@@ -29,7 +29,7 @@ public class ProductRepository {
         return ProductRepository.products.stream()
             .filter(p -> p.getId() == id)
             .findFirst()
-            .map(p -> new Product(p.getId(), p.getPname(), p.getPrice()));
+            .map(p -> new Product(p.getId(), p.getPName(), p.getPrice()));
     }
 
     public Product saveProduct(Product p) {

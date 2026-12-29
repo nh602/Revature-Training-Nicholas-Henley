@@ -21,11 +21,11 @@ public class Product {
         this.id = id;
     }
 
-    public String getPname() {
+    public String getPName() {
         return pName;
     }
 
-    public void setpName(String pName) {
+    public void setPName(String pName) {
         this.pName = pName;
     }
 
