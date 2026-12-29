@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="emp1" class="com.cts.beans.Employee" init-method="myInitMethod" destroy-method="myDestroyMethod">
+        <property name="id" value="100"/>
+        <property name="name" value="Joe Dirt"/>
+        <property name="salary" value="9900.00"/>
+    </bean>
+    <bean id="emp2" class="com.cts.beans.Employee">
+        <property name="id" value="101"/>
+        <property name="name" value="Janine Smith"/>
+        <property name="salary" value="9900.01"/>
+    </bean>
+</beans>
