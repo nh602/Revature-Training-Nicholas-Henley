@@ -1,4 +1,4 @@
-package com.cts.springrest_crud;
+package com.cts;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
