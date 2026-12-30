@@ -13,7 +13,7 @@ import javax.persistence.InheritanceType;
 import javax.persistence.Table;
 
 @Entity
-@Table(name="person_default")
+@Table(name="person_singletablestrategy")
 @Inheritance(strategy=InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name="record_type", discriminatorType=DiscriminatorType.STRING)
 @DiscriminatorValue(value="person_type")

@@ -33,17 +33,17 @@ public class Main {
         student1.setName("Rob");
         student1.setGender("Male");
 
-        em.createQuery("FROM Person", Person.class).getResultList()
-            .stream().forEach(System.out::println);
+        // em.createQuery("FROM Person", Person.class).getResultList()
+        //     .stream().forEach(System.out::println);
         
-        // EntityTransaction t = em.getTransaction();
-        // t.begin();
+        EntityTransaction t = em.getTransaction();
+        t.begin();
 
-        // em.persist(person1);
-        // em.persist(student1);
-        // em.persist(employee1);
+        em.persist(person1);
+        em.persist(student1);
+        em.persist(employee1);
 
-        // t.commit();
+        t.commit();
 
         JpaUtility.shutdown();
     }
