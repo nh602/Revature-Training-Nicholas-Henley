@@ -30,6 +30,10 @@ Only completed challenges are recorded — no partial or attempted problems.
 | 11 | Java Dequeue | Medium | 12/21/2026 | Java | Hackerrank |
 | 12 | Tag Content Extractor | Medium | 12/22/2026 | Java | Hackerrank |
 | 13 | Java Regex 2 - Duplicate Words | Medium | 12/23/2026 | Java | Hackerrank |
+| 14 | Java 1D Array (Part 2) | Medium | 12/28/2026 | Java | Hackerrank |
+| 15 | Java Stack | Medium | 12/29/2026 | Java | Hackerrank |
+| 16 | Java Comparator | Medium | 12/30/2026 | Java | Hackerrank |
+| 17 | Java Priority Queue | Medium | 1/1/2027 | Java | Hackerrank |
 
 ## Weekly Summary
 
@@ -38,3 +42,4 @@ Only completed challenges are recorded — no partial or attempted problems.
 | 1    | 2026-12-07 – 12-11  | 5 / 5     | 2    | 1      | 0    | Tried to complete mediums but couldn't in time      |
 | 2    | 2026-12-14 - 12-18 | 5/5 | 2  | 3 | 0 | |
 | 3    | 2026-12-21 - 12-24 | 4/4 | 2 | 2 | 0 | Christmas holiday so only 4 days out of week |
+| 4    | 2026-12-28 - 2027-01-01 | 4/4 | 0 | 4 | 0 | |
