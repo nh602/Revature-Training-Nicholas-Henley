@@ -47,6 +47,7 @@ public class HibernateUtility {
     public static void shutdown() {
         if(sessionFactory != null) {
             sessionFactory.close();
+            sessionFactory = null;
         }
         if(registry != null) {
             StandardServiceRegistryBuilder.destroy(registry);

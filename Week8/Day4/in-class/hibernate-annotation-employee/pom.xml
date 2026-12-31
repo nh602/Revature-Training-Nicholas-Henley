@@ -69,7 +69,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>com.cts.UseEmployee</mainClass>
+                    <mainClass>com.cts.UseNativeQuery</mainClass>
                 </configuration>
             </plugin>
         </plugins>
